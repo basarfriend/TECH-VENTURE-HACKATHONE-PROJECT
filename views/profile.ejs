@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <link rel="stylesheet" href="/css/profile.css">
+</head>
+<body>
+
+<nav>
+    <div class="logo"><a href="/">BasarBook</a></div>
+    <h2><%=user.username%></h2>
+    <div class="profile-icon">
+        <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" alt="">
+    </div>
+</nav>
+
+<button class=" backBtn hidden">Back</button>
+<div class="container">
+    <div class="profile-card hidden">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" class="avatar">
+
+        <h2><%=user.username%></h2>
+        <p><%=user.email%></p>
+
+        <div class="stats">
+            <div>
+                <h3><%=posts.length%></h3>
+                <span>Posts</span>
+            </div>
+
+            <div>
+                <a href="/logout">
+                    <button class="logoutBtn">Logout</button>
+                </a>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="create-post">
+        <form class="postForm" action="/<%=user.email%>/post" method="post">
+            <textarea placeholder="What's on your mind?" required name="userPost"></textarea>
+            <button>Post</button>
+        </form>
+        <!-- edit post -->
+        <form class="hidden editForm" action="/<%=user.email%>/post/edit" method="post">
+            <input placeholder="What's on your mind?" required name="userPost"></input>
+            <button type="submit">edit</button>
+        </form>
+    </div>
+<!-- my posts -->
+    <div class="posts myPosts hidden">
+        <p style="color: rgb(13, 246, 13); margin: 20px;">-----MY POSTS------</p>
+        <%if(posts.length>=1){%>
+            <%posts.forEach((e)=>{%>
+            <div class="post myPost" id="<%=e.id%>">
+            <h3><%=user.username%></h3>
+            <p>
+               <%=e.POSTS%>
+            </p>
+            <button class="edit-btn" id="edit-btn">Edit Post</button>
+            <a href="/<%=user.email%>/<%=e.id%>/post/delete">
+                <button class="delete-btn">delete</button>
+            </a>
+        </div>
+           <% })%>
+        <%}else{%>
+         <p style="color: brown; font-weight: 900; place-self: center;">No Post Yet</p>
+        <%}%>
+    </div>
+<!-- other post -->
+    <div class="posts" id="posts">
+        <%for(let e of postAndUser){%>
+             <div class="post">
+            <h3><%=e.user%></h3>
+            <p>
+               <%=e.post%>
+            </p>
+        </div>
+            <%}%>
+    </div>
+
+</div>
+
+</body>
+<script src="/js/profile.js"></script>
+</html>

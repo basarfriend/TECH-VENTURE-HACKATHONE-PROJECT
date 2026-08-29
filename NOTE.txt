@@ -692,3 +692,49 @@ Database → Collection → Document
 Express
 =
 Request aur Response ko manage karta hai.
+
+=================================================================================================================================
+multer
+=================================================================================================================================
+
+multer
+->file upload hoti hai
+
+enctype="multipart/form-data"
+->file ko kayi part me todta hai
+
+const path =require('path')
+const crypto=require('crypto')
+const multer = require('multer')
+->multer ke liye imp required
+
+
+const storage=multer.diskStorage({
+    destination:function (req,file,cb) {
+        cb(null,'./public/images')
+    },
+    filename:function (req,file,cb) {
+    crypto.randomBytes(12,function (err,bytes) {
+        const fn=bytes.toString('hex')+path.extname(file.originalname)
+        cb(null,fn)
+    })
+    }
+})
+
+const upload=multer({"storage":storage})
+ upload.single('avatar')
+ ->app.post me use karte hai multer chalane ke liye
+
+ promise.all
+ =
+ ->multiple promises ko parallel chalata hai
+ ->tab tak wait karta hai jab tak sab promises resolve ho jayn
+ ->agar ek bhi reject ho to promise.all reject ho jaata hai
+ ->Promise.all([promise1, promise2, promise3])
+ ->returns array of results jab sab promises resolve ho jayn
+ await ownermodel.findByIdAndUpdate(product.admin, {
+        $pull: { products: productid }
+    });
+=to add all element of an array
+
+ const totalInventoryValue=prices.reduce((acc, curr) => acc + curr, 0);

@@ -1,0 +1,49 @@
+const express = require('express');
+const router = express.Router();
+const path =require('path')
+const fs=require('fs')
+router.use(express.json())
+router.use(express.urlencoded({extended:true}))
+router.use(express.static(path.join(__dirname, "../public")));
+const usermodel=require('../model/usermodel')
+const jwt=require('jsonwebtoken')
+const productmodel = require('../model/productmodel');
+const sellerModel=require('../model/sellermodel')
+router.post('/login/product/sort/:id',isUser,async(req,res)=>{
+    let user=await usermodel.findOne({_id:req.params.id})
+    let opt=req.body.sortingOpt
+    let products=await productmodel.find()
+    if (opt==="low") {
+        products.sort((a,b)=> a.price-b.price)
+        res.render("HomePage",{products:products,user:user,opt:opt})
+
+    }
+    else if (opt==="high") {
+        products.sort((a,b)=> b.price-a.price)
+        res.render("HomePage",{products:products,user:user,opt:opt})
+
+    }
+    else{
+        res.render("HomePage",{products:products,user:user,opt:opt})
+    }
+})
+
+router.get('/login/product/:id/overview',isUser,async (req,res) => {
+    let product=await productmodel.findOne({_id:req.params.id})
+    let seller=await sellerModel.findOne({_id:product.seller})
+    res.render("productOverview",{product,seller,user:req.user.token})
+})
+
+// authorization
+function isUser(req,res,next) {
+    if (req.cookies.token ==="") {
+        res.send("Authorization denied")
+    }
+    else{
+        let data=jwt.verify(req.cookies.token,process.env.authKey)
+        req.user=data
+    }
+    next()
+}
+
+module.exports=router

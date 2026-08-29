@@ -1,24 +1,19 @@
-const mongoose=require('mongoose')
-mongoose.connect('mongodb://localhost:27017/BasarBook')
-.then(()=>{
-    console.log("Mongodb :: connected::");
-})
-.catch(err=>{
-    console.error(err);
-    
-})
-const userSchema=mongoose.Schema({
+const mongoose = require('mongoose');
+const userSchema = new mongoose.Schema({
+    "VID":Number,
     "username":String,
     "email":String,
-    "phone": String,
-    "DOB":{
-        type:Date,    
-    },
     "password":String,
-    "POSTS":[
-        {type:mongoose.Schema.Types.ObjectId,
-            ref:"post"
-        }
-    ]
+    "phone":Number,
+    "cart":[],
+    "oder":[],
+    "location":[{
+            type: mongoose.Schema.Types.ObjectId, 
+            ref: 'location'
+        }],
+    "profilepic":{
+        type:String,
+        default:"default.png"}
 })
-module.exports=mongoose.model("user",userSchema)
+const userModel = mongoose.model('user', userSchema);
+module.exports = userModel

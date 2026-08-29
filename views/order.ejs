@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/Order.css">
+    <title>Document</title>
+</head>
+<body>
+    <h3>MY ORDER</h3>
+    <div class="orders-container">
+  <% if (typeof orders !== 'undefined' && orders.length > 0) { %>
+    <% orders.forEach(function(product) { %>
+      <div class="order-card" style="background-color: <%= product.panelColor %>;">
+        <div class="order-image">
+          <img src="/productimages/<%= product.image %>" alt="<%= product.name %>">
+        </div>
+        
+        <div class="order-details">
+          <h2 class="product-name"><%= product.name %></h2>
+          <div class="product-desc"><%= product.details %></div>
+          
+          <div class="price-section">
+            <span class="original-price">₹<%= product.price %></span>
+            <span class="discount">(-<%= product.discount %>%)</span>
+            <span class="final-price">
+              ₹<%= Math.round(product.price - (product.price * product.discount / 100)) %>
+            </span>
+          </div>
+          
+          <div class="meta-info">
+            <p class="stock-info">
+              <span class="indicator <%= product.stocks > 0 ? 'in-stock' : 'out-of-stock' %>"></span>
+              Stocks remaining: <%= product.stocks %>
+            </p>
+            <p class="product-id">Order ID: <%= product._id %></p>
+          </div>
+        </div>
+      </div>
+    <% }); %>
+  <% } else { %>
+    <div class="empty-state">You have no orders yet.</div>
+  <% } %>
+</div>
+</body>
+</html>

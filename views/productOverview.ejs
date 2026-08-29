@@ -108,24 +108,8 @@
                 </div>
 
                 <% if (product.stocks > 0) { %>
-                    <div class="qty-selector-wrapper">
-                        <label for="qty">Quantity</label>
-                        <div class="select-container">
-                            <select id="qty" name="qty">
-                                <% for(let i = 1; i <= Math.min(product.stocks, 10); i++) { %>
-                                    <option value="<%= i %>" style="background-color:black;"><%= i %></option>
-                                <% } %>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="action-buttons">
-                        <form action="/cart/add" method="POST">
-                            <input type="hidden" name="productId" value="<%= product._id %>">
-                            <input type="hidden" name="qty" id="hiddenQty" value="1">
-                            <button type="submit" class="btn btn-secondary">Add to Cart</button>
-                        </form>
-                        
+                            <p>QTY : <%=product.stocks%> unit</p>
+<br>                        
                         <form action="/login/product/<%=user%>/<%=product.id%>/buy" method="POST">
                             <input type="hidden" name="productId" value="<%= product._id %>">
                             <input type="hidden" name="qty" id="hiddenQtyBuy" value="1">

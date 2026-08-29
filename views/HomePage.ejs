@@ -19,8 +19,8 @@
       <a href="/" class="brand-logo">NO-COMMERCE</a>
       <nav class="nav-links">
         <a href="/" class="nav-item">Home</a>
-        <a href="/login/profile/cart" class="nav-item cart-link">
-          <i class="ri-shopping-bag-3-line"></i> Cart
+        <a href="/user/<%=user._id%>/order" class="nav-item cart-link">
+          <i class="ri-shopping-bag-3-line"></i> Order
         </a>
         <a href="/login/profile/id/<%=user._id%>" class="nav-item">
           <i class="ri-user-3-line"></i> My Account
@@ -70,7 +70,7 @@
                   <% } %>
                 </div>
 
-                <form action="/cart/add" method="POST">
+                <form action="product/<%=product._id%>/cart" method="POST">
                   <input type="hidden" name="productId" value="<%= product._id %>">
                   <button type="submit" class="add-cart-btn" title="Add to Cart">
                     <i class="ri-shopping-cart-2-line"></i> Add

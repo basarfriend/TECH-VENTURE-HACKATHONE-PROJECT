@@ -53,13 +53,13 @@
 
             <!-- Navigation Links -->
             <nav class="nav-menu glass-card">
-                <a href="/login/product/<%=user._id%>" class="nav-item active">
+                <a href="/user/<%=user._id%>/homepage" class="nav-item active">
                     <i class="ri-dashboard-line"></i> Dashboard
                 </a>
-                <a href="#orders" class="nav-item">
+                <a href="/user/<%=user._id%>/order" class="nav-item">
                     <i class="ri-shopping-bag-3-line"></i> My Orders
                 </a>
-                <a href="/cart" class="nav-item">
+                <a href="/user/<%=user._id%>/cartlist" class="nav-item">
                     <i class="ri-shopping-cart-2-line"></i> My Cart
                 </a>
                 <a href="<%=user._id%>/setting" class="nav-item">
@@ -81,15 +81,13 @@
                 <div class="card glass-card stat-card" data-tilt data-tilt-max="15">
                     <i class="ri-shopping-bag-3-fill card-bg-icon"></i>
                     <span class="card-title">Total Orders</span>
-                    <h3 class="card-value"><%= user.order ? user.order.length : 0 %></h3>
-                    <a href="#orders" class="card-link">View Orders &rarr;</a>
+                    <h3 class="card-value"><%=user.oder.length%></h3>
                 </div>
 
                 <div class="card glass-card stat-card" data-tilt data-tilt-max="15">
                     <i class="ri-shopping-cart-2-fill card-bg-icon"></i>
                     <span class="card-title">Cart Items</span>
                     <h3 class="card-value"><%= user.cart ? user.cart.length : 0 %></h3>
-                    <a href="/cart" class="card-link">View Cart &rarr;</a>
                 </div>
 
                 <div class="card glass-card stat-card" data-tilt data-tilt-max="15">

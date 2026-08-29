@@ -14,11 +14,12 @@
     </div>
 
     <div class="order-summary">
-      <p>Amount to Pay</p>
-      <h3>₹<%= amount || '499.00' %></h3>
+       <% const finalPrice = Math.round(product.price - (product.price * (product.discount || 0)) / 100); %>
+      <p>Amount to Pay for <%=product.name%></p>
+      <h3>₹<%= finalPrice || '499.00' %></h3>
     </div>
 
-    <form action="/login/product/<%=product._id%>/paymentdone" method="POST" class="payment-form">
+    <form action="/login/product/<%=user._id%>/<%=product._id%>/paymentdone" method="POST" class="payment-form">
       <div class="input-group">
         <label for="cardholder">Cardholder Name</label>
         <input type="text" id="cardholder" name="cardholder" placeholder="John Doe" required>
